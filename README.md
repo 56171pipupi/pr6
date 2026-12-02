@@ -12,10 +12,12 @@
 
 ```
 pr6-screen-states/
-├── index.html    розмітка: каталог зі станами + розділ UI-Kit
-├── tokens.css    дизайн-токени: Primitive → Semantic → Component
-├── styles.css    стилі компонентів (лише семантичні та компонентні токени)
-├── app.js        renderState(), імітація завантаження, фільтр, тема
+├── index.html        розмітка: каталог зі станами + розділ UI-Kit
+├── css/
+│   ├── tokens.css    дизайн-токени: Primitive → Semantic → Component
+│   └── styles.css    стилі компонентів (лише семантичні та компонентні токени)
+├── js/
+│   └── app.js        renderState(), імітація завантаження, фільтр, тема
 └── README.md
 ```
 
@@ -43,13 +45,13 @@ pr6-screen-states/
 
 ## Альтернативний рівень: дизайн-система
 
-`tokens.css` поділено на три рівні:
+`css/tokens.css` поділено на три рівні:
 
 1. **Primitive Tokens** — сирі значення: палітри `--ink-*`, `--indigo-*`, `--red-*`, жанрові та прозорі кольори, шкали `--space-*`, `--size-*`, `--font-size-*`, `--radius-*`, тривалості анімацій.
 2. **Semantic Tokens** — ролі: `--color-bg-surface`, `--color-text-primary`, `--color-primary`, `--color-danger`, `--color-success`, `--spacing-md`, `--radius-card` тощо. Посилаються на примітиви через `var()`.
 3. **Component Tokens** — прив'язка до компонентів: `--btn-primary-bg`, `--input-border-error`, `--card-shadow-hover`, `--chip-bg-active` тощо. Посилаються на семантичні токени.
 
-У `styles.css` немає жодного HEX/RGB-коду й жодного значення в `px`: лише `var()` на семантичні або компонентні токени.
+У `css/styles.css` немає жодного HEX/RGB-коду й жодного значення в `px`: лише `var()` на семантичні або компонентні токени.
 
 Розділ **UI-Kit** показує:
 - кнопки Primary, Secondary, Danger і допоміжна Ghost у станах Default, Hover, Focus, Disabled;
